@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h3>Baggage Form</h3>
+    name:
+    <input type="text" id ="name"><br><br>
+    weight:
+    <input type="text" id ="weight"><br><br>
+    quantity:
+    <input type="text" id ="quantity"><br><br>
+    <button type = "submit" id = "b1">Submit</button>
+    <script>
+            const b1 = document.getElementById("b1");
+            b1.addEventListener("click",() =>{
+            const name = document.getElementById("name").value;
+            const nameReg =/^[A-Za-z]+$/;
+            const weight = document.getElementById("weight").value;
+            const weightReg = /^\d+(\.\d{1,2})?$/;
+            const quantity = document.getElementById("quantity").value;
+            const quantityReg = /^\d+$/;
+            if (!nameReg.test(name)){
+                alert("Enter a valid name");
+            }else if(!weightReg.test(weight)) {
+                alert("Enter a valid weight");
+            } else if(!quantityReg.test(quantity)){
+                alert("Enter a valid quantity");
+            } else {
+                alert("Details are valid.");
+                data = {
+                    name: name,
+                    weight: weight,
+                    quantity: quantity
+                }
+                localStorage.setItem("data",JSON.stringify(data));
+            }
+            });
+    </script>
+</body>
+</html>
